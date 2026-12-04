@@ -1,0 +1,288 @@
+@if (enviado(); as e) {
+  <div class="flex flex-1 flex-col items-center justify-center gap-4 p-6 text-center animate-aparecer">
+    <span class="grid size-20 place-items-center rounded-full bg-green-100 text-green-700">
+      <ng-icon name="lucideCheck" size="44" />
+    </span>
+    <h3 class="font-display text-3xl tracking-wide uppercase">¡Pedido listo!</h3>
+    <p class="max-w-xs text-stone-600">
+      Tu pedido <strong class="text-stone-900">{{ e.numero }}</strong> se abrió en WhatsApp.
+      Solo falta tocar <strong>Enviar</strong> en el chat.
+    </p>
+    <a
+      [href]="e.url"
+      target="_blank"
+      rel="noopener"
+      class="flex min-h-12 items-center gap-2 rounded-full bg-[#25D366] px-6 font-semibold text-stone-950"
+    >
+      <ng-icon name="simpleWhatsapp" size="20" /> Abrir WhatsApp otra vez
+    </a>
+  </div>
+} @else {
+  <!-- Pasos -->
+  <ol class="grid grid-cols-4 gap-1 border-b border-stone-200 px-4 py-3" aria-label="Pasos del pedido">
+    @for (nombre of pasos; track nombre; let i = $index) {
+      <li class="flex flex-col items-center gap-1 text-xs" [attr.aria-current]="paso() === i ? 'step' : null">
+        <span
+          class="grid size-8 place-items-center rounded-full text-sm font-bold transition-colors"
+          [class]="
+            paso() > i
+              ? 'bg-green-600 text-white'
+              : paso() === i
+                ? 'bg-brand-red text-white'
+                : 'bg-stone-200 text-stone-700'
+          "
+        >
+          @if (paso() > i) {
+            <ng-icon name="lucideCheck" size="16" />
+          } @else {
+            {{ i + 1 }}
+          }
+        </span>
+        <span [class]="paso() === i ? 'font-semibold text-stone-900' : 'text-stone-600'">{{ nombre }}</span>
+      </li>
+    }
+  </ol>
+
+  <form novalidate class="flex-1 overflow-y-auto p-4" (submit)="$event.preventDefault()">
+    @switch (paso()) {
+      @case (0) {
+        <div class="space-y-4 animate-aparecer">
+          <h3 class="text-lg font-bold">¿A nombre de quién?</h3>
+          <label class="block">
+            <span class="mb-1 block text-sm font-semibold">Nombre</span>
+            <input [formField]="f.nombre" autocomplete="given-name" placeholder="Ej: Carlos" class="campo" />
+            @if (mostrarError(f.nombre)) {
+              <span class="mt-1 block text-sm text-brand-red">{{ f.nombre().errors()[0].message }}</span>
+            }
+          </label>
+          <label class="block">
+            <span class="mb-1 block text-sm font-semibold">Celular</span>
+            <input
+              [formField]="f.celular"
+              type="tel"
+              inputmode="numeric"
+              autocomplete="tel-national"
+              placeholder="9XX XXX XXX"
+              class="campo"
+            />
+            @if (mostrarError(f.celular)) {
+              <span class="mt-1 block text-sm text-brand-red">{{ f.celular().errors()[0].message }}</span>
+            }
+          </label>
+          <p class="text-xs text-stone-500">
+            Usamos tus datos solo para este pedido. Se guardan en tu celular para que la próxima vez no los escribas.
+          </p>
+        </div>
+      }
+
+      @case (1) {
+        <div class="space-y-4 animate-aparecer">
+          <h3 class="text-lg font-bold">¿Cómo lo recibes?</h3>
+          <div class="grid grid-cols-2 gap-3">
+            <label class="opcion">
+              <input type="radio" value="delivery" [formField]="f.entrega" class="sr-only" />
+              <ng-icon name="lucideBike" size="28" />
+              <span class="font-semibold">Delivery</span>
+            </label>
+            <label class="opcion">
+              <input type="radio" value="recojo" [formField]="f.entrega" class="sr-only" />
+              <ng-icon name="lucideStore" size="28" />
+              <span class="font-semibold">Recojo</span>
+            </label>
+          </div>
+
+          @if (datos().entrega === 'delivery') {
+            <div class="space-y-4 animate-aparecer">
+              <label class="block">
+                <span class="mb-1 block text-sm font-semibold">Dirección</span>
+                <input
+                  [formField]="f.direccion"
+                  autocomplete="street-address"
+                  placeholder="Calle / Av. / Jr. y número"
+                  class="campo"
+                />
+                @if (mostrarError(f.direccion)) {
+                  <span class="mt-1 block text-sm text-brand-red">{{ f.direccion().errors()[0].message }}</span>
+                }
+              </label>
+
+              <label class="flex min-h-12 cursor-pointer items-center justify-between rounded-xl border-2 border-stone-200 px-4">
+                <span class="font-medium">Mi dirección tiene Mz y Lote</span>
+                <input type="checkbox" [formField]="f.tieneMzLote" class="interruptor" />
+              </label>
+
+              @if (datos().tieneMzLote) {
+                <div class="grid grid-cols-2 gap-3 animate-aparecer">
+                  <label class="block">
+                    <span class="mb-1 block text-sm font-semibold">Manzana</span>
+                    <input [formField]="f.mz" placeholder="Ej: B" class="campo" />
+                    @if (mostrarError(f.mz)) {
+                      <span class="mt-1 block text-sm text-brand-red">{{ f.mz().errors()[0].message }}</span>
+                    }
+                  </label>
+                  <label class="block">
+                    <span class="mb-1 block text-sm font-semibold">Lote</span>
+                    <input [formField]="f.lote" placeholder="Ej: 4" class="campo" />
+                    @if (mostrarError(f.lote)) {
+                      <span class="mt-1 block text-sm text-brand-red">{{ f.lote().errors()[0].message }}</span>
+                    }
+                  </label>
+                </div>
+              }
+
+              <label class="block">
+                <span class="mb-1 block text-sm font-semibold">
+                  Referencia <span class="font-normal text-stone-500">(opcional)</span>
+                </span>
+                <input [formField]="f.referencia" placeholder="Ej: frente al parque" class="campo" />
+              </label>
+              <p class="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">
+                El costo del delivery te lo confirmamos por WhatsApp según tu zona.
+              </p>
+            </div>
+          } @else {
+            <p class="rounded-xl bg-stone-100 p-3 text-sm text-stone-700 animate-aparecer">
+              Te avisamos por WhatsApp cuando tu pedido esté listo para recoger en el local.
+            </p>
+          }
+        </div>
+      }
+
+      @case (2) {
+        <div class="space-y-4 animate-aparecer">
+          <h3 class="text-lg font-bold">¿Cómo pagas?</h3>
+          <div class="grid gap-3">
+            @for (m of metodos; track m.id) {
+              <label class="opcion flex-row justify-start gap-4 px-4 text-left">
+                <input type="radio" [value]="m.id" [formField]="f.pago" class="sr-only" />
+                @if (m.id === 'efectivo') {
+                  <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-green-600 text-white" aria-hidden="true">
+                    <ng-icon name="lucideHandCoins" size="24" />
+                  </span>
+                } @else {
+                  <img
+                    [ngSrc]="'img/pagos/' + m.id + '.webp'"
+                    width="132"
+                    height="132"
+                    alt=""
+                    class="size-11 shrink-0 rounded-xl bg-white ring-1 ring-stone-200"
+                  />
+                }
+                <span class="flex flex-col">
+                  <span class="font-semibold">{{ nombrePago[m.id] }}</span>
+                  <span class="text-sm text-stone-500">{{ m.detalle }}</span>
+                </span>
+              </label>
+            }
+          </div>
+          @if (mostrarError(f.pago)) {
+            <span class="block text-sm text-brand-red">{{ f.pago().errors()[0].message }}</span>
+          }
+
+          @if (datos().pago === 'yape' || datos().pago === 'plin') {
+            <div class="space-y-3 rounded-2xl bg-stone-900 p-4 text-white animate-aparecer">
+              <p class="text-sm text-stone-300">{{ nombrePago[datos().pago || 'yape'] }} al número</p>
+              <div class="flex items-center justify-between gap-3">
+                <span class="text-2xl font-bold tracking-wider">{{ negocio.yapePlin }}</span>
+                <button
+                  type="button"
+                  (click)="copiarNumero()"
+                  class="flex min-h-11 items-center gap-2 rounded-full bg-brand-yellow px-4 font-semibold text-stone-900"
+                >
+                  <ng-icon [name]="copiado() ? 'lucideCheck' : 'lucideCopy'" size="18" />
+                  {{ copiado() ? 'Copiado' : 'Copiar' }}
+                </button>
+              </div>
+              <p class="text-sm text-stone-300">A nombre de <span class="font-semibold text-white">{{ negocio.titular }}</span></p>
+              <p class="text-sm">
+                Paga <strong class="text-brand-yellow">{{ soles(carrito.total()) }}</strong> y adjunta la captura en el
+                chat de WhatsApp.
+              </p>
+            </div>
+          }
+
+          @if (datos().pago === 'efectivo') {
+            <label class="block animate-aparecer">
+              <span class="mb-1 block text-sm font-semibold">
+                ¿Con cuánto pagas? <span class="font-normal text-stone-500">(para llevarte el vuelto)</span>
+              </span>
+              <input [formField]="f.pagaCon" type="text" inputmode="decimal" placeholder="Ej: 50" class="campo" />
+            </label>
+          }
+        </div>
+      }
+
+      @case (3) {
+        <div class="space-y-4 animate-aparecer">
+          <h3 class="text-lg font-bold">Revisa tu pedido</h3>
+          <dl class="divide-y divide-stone-100 rounded-2xl ring-1 ring-stone-200">
+            <div class="flex justify-between gap-4 p-3">
+              <dt class="text-stone-500">Cliente</dt>
+              <dd class="text-right font-medium">{{ datos().nombre }} · {{ datos().celular }}</dd>
+            </div>
+            <div class="flex justify-between gap-4 p-3">
+              <dt class="text-stone-500">Entrega</dt>
+              <dd class="text-right font-medium">
+                @if (datos().entrega === 'delivery') {
+                  {{ datos().direccion }}{{ datos().tieneMzLote ? ', Mz ' + datos().mz + ' Lt ' + datos().lote : '' }}
+                } @else {
+                  Recojo en el local
+                }
+              </dd>
+            </div>
+            <div class="flex justify-between gap-4 p-3">
+              <dt class="text-stone-500">Pago</dt>
+              <dd class="text-right font-medium">{{ nombrePago[datos().pago || 'efectivo'] }}</dd>
+            </div>
+          </dl>
+
+          <ul class="space-y-2">
+            @for (l of carrito.lineas(); track l.clave) {
+              <li class="flex justify-between gap-4 text-sm">
+                <span>
+                  <strong>{{ l.cantidad }} ×</strong> {{ l.nombre }}
+                  @if (l.variante || l.opciones.length) {
+                    <span class="text-stone-500">({{ extrasDe(l) }})</span>
+                  }
+                </span>
+                <span class="shrink-0 font-medium tabular-nums">{{ soles(l.precioUnitario * l.cantidad) }}</span>
+              </li>
+            }
+          </ul>
+
+          <div class="flex items-center justify-between border-t border-stone-200 pt-3 text-lg">
+            <span class="font-semibold">Subtotal</span>
+            <span class="font-bold tabular-nums">{{ soles(carrito.total()) }}</span>
+          </div>
+          @if (datos().entrega === 'delivery') {
+            <p class="text-sm text-stone-500">+ delivery (te lo confirmamos por WhatsApp)</p>
+          }
+        </div>
+      }
+    }
+  </form>
+
+  <footer class="grid grid-cols-[auto_1fr] gap-3 border-t border-stone-200 p-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+    <button
+      type="button"
+      (click)="anterior()"
+      class="flex min-h-12 items-center gap-1 rounded-full px-4 font-semibold text-stone-700 hover:bg-stone-100"
+    >
+      <ng-icon name="lucideArrowLeft" size="18" />
+      {{ paso() === 0 ? 'Mi pedido' : 'Atrás' }}
+    </button>
+    @if (paso() < 3) {
+      <button type="button" (click)="siguiente()" class="min-h-12 rounded-full bg-brand-red font-semibold text-white transition active:scale-[0.98]">
+        Siguiente
+      </button>
+    } @else {
+      <button
+        type="button"
+        (click)="enviar()"
+        class="flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#25D366] font-semibold text-stone-950 transition active:scale-[0.98]"
+      >
+        <ng-icon name="simpleWhatsapp" size="20" /> Enviar por WhatsApp
+      </button>
+    }
+  </footer>
+}
