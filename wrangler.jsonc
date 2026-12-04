@@ -1,0 +1,7 @@
+{
+  "name": "fastfood-adrian",
+  "compatibility_date": "2026-12-04",
+  "assets": {
+    "directory": "./dist/fastfood-adrian-web/browser"
+  }
+}
