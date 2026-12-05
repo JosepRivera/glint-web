@@ -163,7 +163,7 @@ export const CATEGORIAS: Categoria[] = [
         'whopper',
         'Burger Whopper',
         'Carne, queso, jamón, huevo, tocino, ensalada y cremas',
-        13,
+        14,
       ),
       burger(
         'pechuga',
@@ -184,8 +184,16 @@ export const CATEGORIAS: Categoria[] = [
         'Carne, queso, durazno, tocino, ensalada y cremas',
         13,
       ),
-      burger('royal', 'Burger Royal', 'Carne, queso, huevo, jamón, ensalada y cremas', 12, true),
-      burger('hawaiana', 'Burger Hawaiana', 'Carne, tocino, piña, ensalada y cremas', 13),
+      burger('royal', 'Burger Royal', 'Carne, queso, huevo, jamón, ensalada y cremas', 12),
+      burger('hawaiana', 'Burger Hawaiana', 'Carne, jamón, queso, piña, ensalada y cremas', 13),
+      burger('con-queso', 'Burger con queso', 'Carne, queso, ensalada y cremas', 10),
+      burger(
+        'doble-carne-doble-queso',
+        'Burger doble carne doble queso',
+        'Doble carne, doble queso, ensalada y cremas',
+        16,
+      ),
+      burger('crispi', 'Burger Crispi', 'Pechuga broaster, ensalada y cremas', 14),
       burger(
         'charapa',
         'Burger a la Charapa',
@@ -287,22 +295,15 @@ export const CATEGORIAS: Categoria[] = [
   },
   {
     id: 'gaseosas',
-    nombre: 'Gaseosas',
+    nombre: 'Gaseosas y agua',
     icono: 'lucideCupSoda',
+    // Solo descartables (las de vidrio son para el local). Fanta y Sprite se venden en 500 ml.
     productos: [
-      {
-        id: 'inca-kola',
-        nombre: 'Inca Kola',
-        foto: foto('inca-kola'),
-        variantes: [
-          { nombre: 'Personal', precio: 3, icono: '🥤' },
-          { nombre: 'Gordita', precio: 4, icono: '🥤' },
-          { nombre: '1 L', precio: 6, icono: '🥤' },
-          { nombre: '1.5 L', precio: 8, icono: '🥤' },
-        ],
-        grupos: [],
-        provisional: true,
-      },
+      simple('coca-cola', 'Coca-Cola 600 ml', 3.5),
+      simple('inca-kola', 'Inca Kola 600 ml', 3.5),
+      simple('fanta', 'Fanta 500 ml', 3.5),
+      simple('sprite', 'Sprite 500 ml', 3.5),
+      simple('agua-san-luis', 'Agua San Luis sin gas', 2),
     ],
   },
   {
