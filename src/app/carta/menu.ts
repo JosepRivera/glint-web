@@ -195,6 +195,13 @@ export const CATEGORIAS: Categoria[] = [
       ),
       burger('clasica-carne', 'Burger clásica de carne', 'Carne, ensalada y cremas', 7),
       burger('clasica-pollo', 'Burger clásica de pollo', 'Pollo, ensalada y cremas', 7),
+      burger(
+        'pollo-deshilachado',
+        'Burger de pollo deshilachado',
+        'Pollo deshilachado, ensalada y cremas',
+        8,
+        true,
+      ),
       burger('parrillera', 'Burger Parrillera', 'Carne, chorizo, ensalada y cremas', 12),
       burger(
         'doble-queso',
