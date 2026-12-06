@@ -290,6 +290,7 @@ export const CATEGORIAS: Categoria[] = [
       simple('cremolada-fresa', 'Cremolada de fresa', 5),
       simple('cremolada-maracuya', 'Cremolada de maracuyá', 5),
       simple('cremolada-mango', 'Cremolada de mango', 5),
+      simple('cremolada-fresa-pina-maracuya', 'Cremolada de fresa, piña y maracuyá', 5),
     ],
   },
   {
