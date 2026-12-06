@@ -6,6 +6,7 @@
   <base href="/">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Hamburguesas a la parrilla, shawarmas y pizzas. Pide delivery por WhatsApp.">
+  <link rel="canonical" href="https://fastfood-adrian.galleypass.com/">
   <meta name="theme-color" content="#c8102e">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://fastfood-adrian.galleypass.com/">
@@ -15,13 +16,40 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="es_PE">
+  <meta property="og:site_name" content="Fast Food Adrian">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/svg+xml" href="img/logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "Fast Food Adrian",
+    "description": "Hamburguesas a la parrilla, shawarmas y pizzas. Delivery y recojo, pedidos por WhatsApp.",
+    "url": "https://fastfood-adrian.galleypass.com/",
+    "hasMenu": "https://fastfood-adrian.galleypass.com/",
+    "image": "https://fastfood-adrian.galleypass.com/og.jpg",
+    "logo": "https://fastfood-adrian.galleypass.com/img/logo.svg",
+    "telephone": "+51925105707",
+    "foundingDate": "2018",
+    "servesCuisine": ["Hamburguesas", "Shawarma", "Pizza", "Comida rápida"],
+    "paymentAccepted": "Yape, Plin, Efectivo",
+    "acceptsReservations": false,
+    "potentialAction": {
+      "@type": "OrderAction",
+      "target": { "@type": "EntryPoint", "urlTemplate": "https://fastfood-adrian.galleypass.com/", "actionPlatform": ["http://schema.org/DesktopWebPlatform", "http://schema.org/MobileWebPlatform"] },
+      "deliveryMethod": ["http://purl.org/goodrelations/v1#DeliveryModeOwnFleet", "http://purl.org/goodrelations/v1#DeliveryModePickUp"]
+    }
+  }
+  </script>
 </head>
 <body class="antialiased">
   <app-root></app-root>
+  <noscript>
+    <h1>Fast Food Adrian</h1>
+    <p>Hamburguesas a la parrilla, shawarmas y pizzas. Delivery y recojo. Pedidos por WhatsApp: 925 105 707.</p>
+  </noscript>
 </body>
 </html>
