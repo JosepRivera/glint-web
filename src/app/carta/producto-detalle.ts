@@ -30,7 +30,6 @@ import { GRUPOS, type GrupoOpciones, type Producto, soles } from './menu';
       @if (producto(); as p) {
         <div class="flex max-h-[92dvh] flex-col">
           <div #scroll class="overflow-y-auto">
-            <!-- barra fija: la X se queda visible al bajar -->
             <div class="pointer-events-none sticky top-0 z-10 -mb-[68px] flex justify-end p-3">
               <button
                 type="button"
@@ -171,7 +170,6 @@ export class ProductoDetalle {
   protected readonly elegidas = signal<Record<string, string[]>>({});
   protected readonly nota = signal('');
   protected readonly cantidad = signal(1);
-  /** Se intentó agregar sin completar lo obligatorio: se muestran los avisos. */
   protected readonly intento = signal(false);
   private readonly scroll = viewChild<ElementRef<HTMLElement>>('scroll');
 
@@ -230,7 +228,6 @@ export class ProductoDetalle {
     });
   }
 
-  /** Tamaño más grande = ícono más grande. */
   protected tamanoIcono(i: number, total: number) {
     return 20 + (16 * i) / Math.max(1, total - 1);
   }
@@ -242,7 +239,6 @@ export class ProductoDetalle {
   protected agregar(p: Producto) {
     if (!this.valido()) {
       this.intento.set(true);
-      // lleva al primer grupo que falta completar
       setTimeout(() =>
         this.scroll()
           ?.nativeElement.querySelector('[data-invalido]')
@@ -265,7 +261,6 @@ export class ProductoDetalle {
   }
 
   protected cerrarSiFondo(e: MouseEvent) {
-    // clic en el backdrop: el target es el propio <dialog>
     if (e.target === this.dialog().nativeElement) this.dialog().nativeElement.close();
   }
 }

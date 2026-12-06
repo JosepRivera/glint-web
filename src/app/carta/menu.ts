@@ -1,6 +1,3 @@
-// shortcut: datos fijos en el front para la demo; pasan a la API (NestJS + Prisma) en la fase 2.
-// Precios marcados con `provisional: true` no son reales: ver docs/datos-provisionales.md.
-
 export interface Variante {
   nombre: string;
   precio: number;
@@ -26,7 +23,6 @@ export interface Producto {
   nombre: string;
   descripcion?: string;
   foto: string;
-  /** Una sola variante = precio fijo. Varias = el cliente elige tamaño. */
   variantes: Variante[];
   grupos: string[];
   agotado?: boolean;
@@ -45,9 +41,7 @@ export const NEGOCIO = {
   desde: 2018,
   lema: 'Hamburguesas a la parrilla, shawarmas y pizzas',
   whatsapp: '51925105707',
-  // provisional: se asume que Yape y Plin usan el mismo número que WhatsApp
   yapePlin: '925 105 707',
-  // provisional: falta que el papá confirme el nombre del titular
   titular: 'Alexander',
 };
 
@@ -77,7 +71,6 @@ export const GRUPOS: Record<string, GrupoOpciones> = {
   },
 };
 
-/** Cada producto tiene su propia foto: public/img/productos/<id>.webp */
 const foto = (id: string) => `img/productos/${id}.webp`;
 
 const unico = (precio: number): Variante[] => [{ nombre: 'Único', precio }];
@@ -114,7 +107,6 @@ const shawarma = (
   provisional,
 });
 
-// provisional: precios de pizza iguales para todos los sabores
 const tamanosPizza: Variante[] = [
   { nombre: 'Personal', precio: 15, icono: '🍕' },
   { nombre: 'Bipersonal', precio: 25, icono: '🍕' },
@@ -297,7 +289,6 @@ export const CATEGORIAS: Categoria[] = [
     id: 'gaseosas',
     nombre: 'Gaseosas y agua',
     icono: 'lucideCupSoda',
-    // Solo descartables (las de vidrio son para el local). Fanta y Sprite se venden en 500 ml.
     productos: [
       simple('coca-cola', 'Coca-Cola 600 ml', 3.5),
       simple('inca-kola', 'Inca Kola 600 ml', 3.5),

@@ -22,7 +22,6 @@ export const NOMBRE_PAGO: Record<MetodoPago, string> = {
   efectivo: 'Efectivo contra entrega',
 };
 
-// shortcut: número aleatorio en el navegador; el backend lo generará correlativo en la fase 2.
 export const nuevoNumeroPedido = () => `ADR-${Math.floor(1000 + Math.random() * 9000)}`;
 
 export function mensajePedido(
@@ -69,9 +68,7 @@ export function mensajePedido(
   ].join('\n');
 }
 
-/** "Familiar, Al hilo, Tocino": tamaño y opciones elegidas en una línea. */
 export const extrasDe = (l: LineaCarrito) => [l.variante, ...l.opciones].filter(Boolean).join(', ');
 
-// No wa.me: su redirección cambia los emojis por "�" (probado con curl, 2026-12-04).
 export const enlaceWhatsApp = (numero: string, texto: string) =>
   `https://api.whatsapp.com/send?phone=${numero}&text=${encodeURIComponent(texto)}`;

@@ -97,7 +97,6 @@ export class Checkout {
     required(p.pago, { message: 'Elige cómo vas a pagar' });
   });
 
-  /** Campos que se validan en cada paso. */
   private readonly camposPorPaso = computed(() => [
     [this.f.nombre, this.f.celular],
     [this.f.direccion, this.f.mz, this.f.lote],
@@ -112,7 +111,6 @@ export class Checkout {
   protected readonly datos = this.modelo.asReadonly();
 
   constructor() {
-    // Recuerda los datos del cliente para su próximo pedido (solo en su celular).
     effect(() => {
       const { pago, pagaCon, ...cliente } = this.modelo();
       localStorage.setItem(CLIENTE_KEY, JSON.stringify(cliente));

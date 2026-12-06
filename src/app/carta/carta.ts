@@ -53,7 +53,6 @@ export class Carta {
     return soles(Math.min(...p.variantes.map((v) => v.precio)));
   }
 
-  /** Mientras dura el scroll suave al tocar un chip, el scroll no cambia la categoría activa. */
   private navegando = false;
 
   protected irA(id: string) {
@@ -63,7 +62,6 @@ export class Carta {
     addEventListener('scrollend', () => (this.navegando = false), { once: true });
   }
 
-  /** Activa la última categoría cuyo título ya pasó debajo de la barra fija. */
   protected alScrollear() {
     if (this.navegando) return;
     let actual = CATEGORIAS[0].id;

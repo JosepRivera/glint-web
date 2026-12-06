@@ -45,7 +45,6 @@ import { extrasDe } from './whatsapp';
           (click)="abrir()"
           class="pointer-events-auto mx-auto flex min-h-14 w-full max-w-lg items-center gap-3 rounded-full bg-brand-red px-3 pr-5 font-semibold text-white shadow-xl shadow-red-900/30 transition active:scale-[0.98]"
         >
-          <!-- el @for recrea el número en cada cambio para que se vuelva a animar -->
           @for (n of [carrito.cantidad()]; track n) {
             <span class="grid size-9 place-items-center rounded-full bg-brand-yellow text-stone-900 animate-rebote">{{ n }}</span>
           }
@@ -181,7 +180,6 @@ export class CarritoPanel {
   protected readonly soles = soles;
   protected readonly extras = extrasDe;
   protected readonly vista = signal<'pedido' | 'checkout'>('pedido');
-  /** Lo vaciado se puede recuperar mientras el panel siga abierto. */
   protected readonly respaldo = signal<LineaCarrito[] | null>(null);
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
   private readonly botonDeshacer = viewChild<ElementRef<HTMLButtonElement>>('deshacer');
@@ -191,11 +189,9 @@ export class CarritoPanel {
     this.dialog().nativeElement.showModal();
   }
 
-  /** Un toque por error no debe borrar todo el pedido: en vez de preguntar, se puede deshacer. */
   protected vaciar() {
     this.respaldo.set(this.carrito.lineas());
     this.carrito.vaciar();
-    // el botón "Vaciar" desaparece; el foco pasa a "Deshacer" para no perderse
     afterNextRender(() => this.botonDeshacer()?.nativeElement.focus(), { injector: this.injector });
   }
 

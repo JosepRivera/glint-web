@@ -18,7 +18,6 @@
     </a>
   </div>
 } @else {
-  <!-- Pasos -->
   <ol class="grid grid-cols-4 gap-1 border-b border-stone-200 px-4 py-3" aria-label="Pasos del pedido">
     @for (nombre of pasos; track nombre; let i = $index) {
       <li class="flex flex-col items-center gap-1 text-xs" [attr.aria-current]="paso() === i ? 'step' : null">

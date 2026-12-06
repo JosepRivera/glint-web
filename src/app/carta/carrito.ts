@@ -1,7 +1,6 @@
 import { computed, effect, Service, signal } from '@angular/core';
 
 export interface LineaCarrito {
-  /** Mismo producto con distintas opciones = líneas distintas. */
   clave: string;
   productoId: string;
   nombre: string;
@@ -58,7 +57,6 @@ function leer(): LineaCarrito[] {
   try {
     const datos: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
     if (!Array.isArray(datos)) return [];
-    // los pedidos guardados antes del cambio a WebP apuntan a fotos .jpg que ya no existen
     return (datos as LineaCarrito[]).map((l) => ({
       ...l,
       foto: l.foto.replace(/\.jpg$/, '.webp'),

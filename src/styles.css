@@ -10,7 +10,6 @@
   --color-brand-yellow: #facc15;
   --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
 }
-/* You can add global styles to this file, and also import other style files */
 
 :root {
   color-scheme: light;
@@ -96,7 +95,6 @@
   body {
     @apply bg-background text-foreground;
   }
-  /* foco bien visible al navegar con teclado; amarillo sobre el fondo rojo de la portada */
   :focus-visible {
     outline: 3px solid var(--color-brand-red);
     outline-offset: 2px;
@@ -104,13 +102,11 @@
   .portada :focus-visible {
     outline-color: var(--color-brand-yellow);
   }
-  /* sin la espera del doble toque para hacer zoom: los botones responden al instante */
   html {
     touch-action: manipulation;
   }
 }
 
-/* ---------- Carta: componentes y animaciones ---------- */
 @layer components {
   .campo {
     @apply min-h-12 w-full rounded-xl border-2 border-stone-200 bg-white px-4 text-base transition-colors placeholder:text-stone-500 focus:border-brand-red focus:outline-none aria-invalid:border-brand-red;
@@ -163,7 +159,6 @@
   }
 }
 
-/* Hojas (dialog): suben desde abajo en el celular y aparecen al centro en pantallas grandes. */
 dialog.hoja {
   translate: 0 100%;
   transition:
@@ -214,7 +209,6 @@ dialog.hoja[open]::backdrop {
   }
 }
 
-/* La barra del carrito entra desde abajo la primera vez. */
 .barra-carrito {
   transition: translate 0.35s cubic-bezier(0.32, 0.72, 0, 1);
 }
@@ -227,7 +221,6 @@ dialog.hoja[open]::backdrop {
 html:has(dialog[open]) {
   overflow: hidden;
 }
-/* al llegar al final de una hoja, el scroll no pasa a la carta de atrás */
 dialog.hoja,
 dialog.hoja .overflow-y-auto {
   overscroll-behavior: contain;
