@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "fastfood-adrian-web": {
+    "galleypass-web": {
       "projectType": "application",
       "schematics": {},
       "root": "",
@@ -54,10 +54,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "fastfood-adrian-web:build:production"
+              "buildTarget": "galleypass-web:build:production"
             },
             "development": {
-              "buildTarget": "fastfood-adrian-web:build:development"
+              "buildTarget": "galleypass-web:build:development"
             }
           },
           "defaultConfiguration": "development"
